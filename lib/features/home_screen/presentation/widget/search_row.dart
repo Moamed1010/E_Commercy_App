@@ -4,7 +4,8 @@ import 'package:e_commercy/core/widgets/custom_textt_field.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
-import '../../../core/styles/app_color.dart';
+import '../../../../core/styles/app_color.dart';
+
 
 class SearchRow extends StatelessWidget {
   const SearchRow({

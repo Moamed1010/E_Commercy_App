@@ -5,7 +5,9 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../../../core/widgets/spacing_widget.dart';
 
 class RatingWidget extends StatelessWidget {
-  const RatingWidget({super.key});
+  final String? rate;
+  final int? count;
+  const RatingWidget({super.key, required this.rate,  required this.count});
 
   @override
   Widget build(BuildContext context) {
@@ -14,9 +16,9 @@ class RatingWidget extends StatelessWidget {
       children: [
         Icon(Icons.star, color: Color(0xffFFA928), size: 17.sp),
         WidthSpace(2),
-        Text('4.0/5', style: AppTextStyles.black16),
+        Text('$rate/5', style: AppTextStyles.black16),
         WidthSpace(2),
-        Text('(45 reviews)', style: AppTextStyles.grey16),
+        Text('({$count} reviews)', style: AppTextStyles.grey16),
       ],
     );
   }

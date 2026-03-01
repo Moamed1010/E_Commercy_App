@@ -21,8 +21,12 @@ class LoginCubit extends Cubit<LoginState> {
     final result = await _loginUseCase.call(userName, password);
 
     result.fold(
-      (failure) => emit(LoginFailure(failure.message)),
-      (success) => emit(LoginSuccess(success)),
+      (failure) {
+        emit(LoginFailure(failure.errMessage));
+      },
+      (success) {
+        emit(LoginSuccess(success));
+      },
     );
   }
 }

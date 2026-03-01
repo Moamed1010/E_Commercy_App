@@ -1,30 +1,44 @@
-import 'package:e_commercy/core/dependencyinjection/service_locator.dart';
 import 'package:e_commercy/core/routing/router_generator.dart';
-import 'package:e_commercy/core/styles/app_thems.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:e_commercy/core/dependencyinjection/service_locator.dart';
+import 'package:e_commercy/core/storage_helper/storage_helper.dart';
+import 'package:e_commercy/core/routing/app_router.dart';
 
-void main() async{
-    WidgetsFlutterBinding.ensureInitialized();
-    await setupServiceLocator();
-  runApp(const MainApp());
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await setupServiceLocator();
+
+  final token = await sl<StorageHelper>().getToken();
+
+  String startRoute = (token != null && token.isNotEmpty)
+      ? AppRouter.mainScreen
+      : AppRouter.loginScreen;
+
+  runApp(MyApp(startRoute: startRoute));
 }
 
-class MainApp extends StatelessWidget {
-  const MainApp({super.key});
+class MyApp extends StatelessWidget {
+  final String startRoute;
+
+  const MyApp({super.key, required this.startRoute});
 
   @override
   Widget build(BuildContext context) {
-    return  ScreenUtilInit(
+    return ScreenUtilInit(
       designSize: const Size(390, 844),
-      child: MaterialApp.router(
-        debugShowCheckedModeBanner: false,
-        title: 'E_Commercy App',
-        theme: AppThemes.lightTheme,
-        routerConfig: RouterGenerator.goRouter,
-          
-        ),
-      
+      minTextAdapt: true,
+      splitScreenMode: true,
+      builder: (context, child) {
+        return MaterialApp.router(
+          theme: ThemeData.light(),
+          debugShowCheckedModeBanner: false,
+          title: 'E-Commerce App',
+
+          routerConfig: RouterGenerator.createRouter(startRoute),
+        );
+      },
     );
   }
 }

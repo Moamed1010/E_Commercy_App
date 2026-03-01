@@ -1,3 +1,4 @@
+import 'package:e_commercy/core/styles/app_color.dart';
 import 'package:e_commercy/core/styles/app_text_styles.dart';
 import 'package:e_commercy/core/widgets/custom_app_bar.dart';
 import 'package:e_commercy/core/widgets/divider_widget.dart';
@@ -18,6 +19,7 @@ class _MyCartScreenState extends State<MyCartScreen> {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
+        backgroundColor: AppColor.whiteColor,
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 24),
           child: Column(

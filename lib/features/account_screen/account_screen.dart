@@ -1,4 +1,6 @@
+import 'package:e_commercy/core/dependencyinjection/service_locator.dart';
 import 'package:e_commercy/core/routing/app_router.dart';
+import 'package:e_commercy/core/storage_helper/storage_helper.dart';
 import 'package:e_commercy/core/styles/app_color.dart';
 import 'package:e_commercy/core/styles/app_text_styles.dart';
 import 'package:e_commercy/core/widgets/custom_app_bar.dart';
@@ -17,6 +19,7 @@ class AccountScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
+        backgroundColor: AppColor.whiteColor,
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 24.w),
           child: Column(
@@ -47,9 +50,7 @@ class AccountScreen extends StatelessWidget {
                 text: "Address Book",
                 icon: Icons.home_outlined,
                 ontap: () {
-                  GoRouter.of(
-                    context,
-                  ).pushNamed(AppRouter.addressScreen);
+                  GoRouter.of(context).pushNamed(AppRouter.addressScreen);
                 },
               ),
               const DividerWidget(),
@@ -74,7 +75,12 @@ class AccountScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   InkWell(
-                    onTap: () {},
+                    onTap: () async {
+                      await sl<StorageHelper>().removeToken();
+                      if (context.mounted) {
+                        GoRouter.of(context).goNamed(AppRouter.loginScreen);
+                      }
+                    },
                     child: Transform.flip(
                       flipX: true,
                       child: Icon(

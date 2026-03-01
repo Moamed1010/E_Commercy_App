@@ -5,6 +5,7 @@ import 'package:e_commercy/core/widgets/spacing_widget.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
+import '../../core/styles/app_color.dart';
 import 'widgets/custom_addree_screen_item.dart';
 
 class AddressScreen extends StatelessWidget {
@@ -14,6 +15,7 @@ class AddressScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return SafeArea(
       child: Scaffold(
+        backgroundColor: AppColor.whiteColor,
         body: Padding(
           padding: EdgeInsets.symmetric(horizontal: 24.w),
           child: Column(

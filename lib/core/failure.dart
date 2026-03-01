@@ -1,8 +1,64 @@
+import 'package:dio/dio.dart';
+
 abstract class Failure {
-  final String message;
-  Failure(this.message);
+  final String errMessage;
+
+  const Failure(this.errMessage);
 }
 
 class ServerFailure extends Failure {
-  ServerFailure(super.message);
+  ServerFailure(super.errMessage);
+
+  // ✅ التصحيح: سميناها fromDioError عشان تطابق الكود اللي في الـ Repo
+  factory ServerFailure.fromDioError(DioException dioException) {
+    switch (dioException.type) {
+      case DioExceptionType.connectionTimeout:
+        return ServerFailure('Connection timeout with ApiServer');
+
+      case DioExceptionType.sendTimeout:
+        return ServerFailure('Send timeout with ApiServer');
+
+      case DioExceptionType.receiveTimeout:
+        return ServerFailure('Receive timeout with ApiServer');
+
+      case DioExceptionType.badResponse:
+        return ServerFailure.fromResponse(
+            dioException.response!.statusCode, dioException.response!.data);
+
+      case DioExceptionType.cancel:
+        return ServerFailure('Request to ApiServer was canceled');
+
+      case DioExceptionType.connectionError:
+        return ServerFailure('No Internet Connection');
+
+      case DioExceptionType.unknown:
+        if (dioException.message != null &&
+            dioException.message!.contains('SocketException')) {
+          return ServerFailure('No Internet Connection');
+        }
+        return ServerFailure('Unexpected Error, Please try again!');
+      
+      default:
+        return ServerFailure('Opps There was an Error, Please try again');
+    }
+  }
+
+  factory ServerFailure.fromResponse(int? statusCode, dynamic response) {
+    if (statusCode == 400 || statusCode == 401 || statusCode == 403) {
+      // هنا بنحاول نجيب رسالة الخطأ من الـ API لو موجودة
+      // FakeStoreAPI أحياناً بيرجع سترينج علطول مش JSON في حالات الخطأ
+      if (response is Map && response['message'] != null) {
+         return ServerFailure(response['message']);
+      } else if (response is String) {
+         return ServerFailure(response);
+      }
+      return ServerFailure('Authentication Error');
+    } else if (statusCode == 404) {
+      return ServerFailure('Your request not found, Please try later!');
+    } else if (statusCode == 500) {
+      return ServerFailure('Internal Server error, Please try later');
+    } else {
+      return ServerFailure('Opps There was an Error, Please try again');
+    }
+  }
 }
