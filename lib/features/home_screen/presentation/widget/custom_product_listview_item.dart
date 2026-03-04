@@ -31,11 +31,14 @@ class CustomProductListViewItems extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Expanded( 
-              child: CachedNetworkImage(
-                imageUrl: productModel.image ?? "", 
-                width: double.infinity,
-                fit: BoxFit.contain,
-                errorWidget: (context, url, error) => const Icon(Icons.error),
+              child: Hero(
+                tag: productModel.image!,
+                child: CachedNetworkImage(
+                  imageUrl: productModel.image ?? "", 
+                  width: double.infinity,
+                  fit: BoxFit.contain,
+                  errorWidget: (context, url, error) => const Icon(Icons.error),
+                ),
               ),
             ),
             const HeightSpace(8),

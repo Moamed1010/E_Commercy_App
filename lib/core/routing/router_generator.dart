@@ -12,14 +12,20 @@ import 'package:e_commercy/features/main_screen/main_screen.dart';
 import 'package:e_commercy/features/my_cart/my_cart_screen.dart';
 import 'package:e_commercy/features/register_screen/persentation/manger/register_cubit.dart';
 import 'package:e_commercy/features/register_screen/persentation/register_screen.dart';
+import 'package:e_commercy/features/spalsh_screen/splash_screen.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 
 class RouterGenerator {
-  static GoRouter createRouter(String initialLocation) {
+  static GoRouter createRouter() {
     return GoRouter(
-      initialLocation: initialLocation,
+      initialLocation: AppRouter.splashScreen,
       routes: [
+        GoRoute(
+          path: AppRouter.splashScreen,
+          name: AppRouter.splashScreen,
+          builder: (context, state) => const SplashScreen(),
+        ),
         GoRoute(
           path: AppRouter.loginScreen,
           name: AppRouter.loginScreen,

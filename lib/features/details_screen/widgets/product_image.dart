@@ -8,10 +8,13 @@ class ProductImage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return CachedNetworkImage(
-      height: 341.h,
-      width: 341.w,
-      imageUrl: image ?? '',
+    return Hero(
+      tag: image!,
+      child: CachedNetworkImage(
+        height: 341.h,
+        width: 341.w,
+        imageUrl: image ?? '',
+      ),
     );
   }
 }
