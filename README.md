@@ -27,11 +27,15 @@ This application simulates a complete e-commerce experience using [FakeStoreAPI]
 ## 📸 Application Preview
 
 <p align="center">
+    <img src="https://drive.google.com/uc?export=view&id=1-jx72Hw7kVq-Qj-n7UM2g2LRlT7UTlXK" height="400" alt="Screenshot 5"/>
+    <img src="https://drive.google.com/uc?export=view&id=17uVbqeGtvrt87XOI3xW-jdAZHxLkjXhe" height="400" alt="Screenshot 4"/>
+   <img src="https://drive.google.com/uc?export=view&id=1EVYVfMe5yv37tNzG-RpFztU9QhnXMFPX" height="400" alt="Screenshot 3"/>
+    <img src="https://drive.google.com/uc?export=view&id=1fRXpkyvVZUjbksHLMPq_DXPmtOv_fH7z" height="400" alt="Screenshot 2"/>
   <img src="https://drive.google.com/uc?export=view&id=1g_jj2tj6opqmfpPIYUm6Tvd2QVpwlH4t" height="400" alt="Screenshot 1"/>
-  <img src="https://drive.google.com/uc?export=view&id=1fRXpkyvVZUjbksHLMPq_DXPmtOv_fH7z" height="400" alt="Screenshot 2"/>
-  <img src="https://drive.google.com/uc?export=view&id=1EVYVfMe5yv37tNzG-RpFztU9QhnXMFPX" height="400" alt="Screenshot 3"/>
-  <img src="https://drive.google.com/uc?export=view&id=17uVbqeGtvrt87XOI3xW-jdAZHxLkjXhe" height="400" alt="Screenshot 4"/>
-  <img src="https://drive.google.com/uc?export=view&id=1-jx72Hw7kVq-Qj-n7UM2g2LRlT7UTlXK" height="400" alt="Screenshot 5"/>
+
+ 
+
+
 </p>
 
 <p align="center">
