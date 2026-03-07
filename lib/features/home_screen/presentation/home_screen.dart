@@ -1,3 +1,4 @@
+import 'package:adaptive_screen_utils/adaptive_screen_utils.dart';
 import 'package:e_commercy/core/styles/app_color.dart';
 import 'package:e_commercy/core/styles/app_text_styles.dart';
 import 'package:e_commercy/core/widgets/spacing_widget.dart';
@@ -6,6 +7,7 @@ import 'package:e_commercy/features/home_screen/presentation/manager/product/pro
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:shimmer/shimmer.dart';
 import 'widget/custom_category_item.dart';
 import 'widget/products_grid_view.dart';
 import 'widget/search_row.dart';
@@ -85,7 +87,29 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: BlocBuilder<ProductCubit, ProductState>(
                   builder: (context, state) {
                     if (state is ProductLoading) {
-                      return const Center(child: CircularProgressIndicator());
+                      return Shimmer.fromColors(
+                        baseColor: Colors.grey[300]!,
+                        highlightColor: Colors.grey[100]!,
+                        child: GridView.builder(
+                          physics: const NeverScrollableScrollPhysics(),
+                          itemCount: 6,
+                          gridDelegate:
+                              SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                mainAxisSpacing: 20.h,
+                                crossAxisSpacing: 18.w,
+                                childAspectRatio: 0.7,
+                              ),
+                          itemBuilder: (context, index) {
+                            return Container(
+                              decoration: BoxDecoration(
+                                color: Colors.white,
+                                borderRadius: BorderRadius.circular(10.r),
+                              ),
+                            );
+                          },
+                        ),
+                      );
                     } else if (state is ProductFailure) {
                       return Center(child: Text(state.errMessage));
                     } else if (state is ProductSuccess) {

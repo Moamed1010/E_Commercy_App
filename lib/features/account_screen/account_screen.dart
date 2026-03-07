@@ -75,11 +75,8 @@ class AccountScreen extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.start,
                 children: [
                   InkWell(
-                    onTap: () async {
-                      await sl<StorageHelper>().removeToken();
-                      if (context.mounted) {
-                        GoRouter.of(context).goNamed(AppRouter.loginScreen);
-                      }
+                    onTap: () {
+                      showDilog(context);
                     },
                     child: Transform.flip(
                       flipX: true,
@@ -105,4 +102,30 @@ class AccountScreen extends StatelessWidget {
       ),
     );
   }
+}
+
+showDilog(context) {
+  return showDialog(
+    context: context,
+    builder: (context) {
+      return AlertDialog(
+        title: Text("Logout"),
+        content: Text("Are you sure you want to logout"),
+        actions: [
+          TextButton(onPressed: () {
+            GoRouter.of(context).pop();
+          }, child: Text("Cancel")),
+          TextButton(
+            onPressed: () async {
+              await sl<StorageHelper>().removeToken();
+              if (context.mounted) {
+                GoRouter.of(context).goNamed(AppRouter.loginScreen);
+              }
+            },
+            child: Text("Logout"),
+          ),
+        ],
+      );
+    },
+  );
 }
